@@ -100,7 +100,9 @@ export async function initializeWallet(
 /**
  * Get user's wallet
  */
-export async function getUserWallet(userId: string): Promise<TokenWallet | null> {
+export async function getUserWallet(
+  userId: string,
+): Promise<TokenWallet | null> {
   try {
     const docRef = doc(db, WALLETS_COLLECTION, userId);
     const docSnap = await getDoc(docRef);
@@ -175,11 +177,7 @@ export async function purchaseAsset(
     const now = new Date();
 
     // Create transaction record
-    const transactionRef = doc(
-      db,
-      TRANSACTIONS_COLLECTION,
-      transactionId,
-    );
+    const transactionRef = doc(db, TRANSACTIONS_COLLECTION, transactionId);
 
     const transaction: TokenTransaction = {
       id: transactionId,

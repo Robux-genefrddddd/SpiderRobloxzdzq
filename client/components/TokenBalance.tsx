@@ -30,9 +30,7 @@ export function TokenBalance({ userId, robuxLogoUrl }: TokenBalanceProps) {
   }
 
   // Default Robux logo if not provided
-  const logoUrl =
-    robuxLogoUrl ||
-    "https://www.roblox.com/favicon.ico";
+  const logoUrl = robuxLogoUrl || "https://www.roblox.com/favicon.ico";
 
   return (
     <>

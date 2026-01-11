@@ -123,7 +123,9 @@ export function useTokenEarnings(userId: string | undefined) {
         setEarnings(data);
         setError(null);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load earnings");
+        setError(
+          err instanceof Error ? err.message : "Failed to load earnings",
+        );
       } finally {
         setLoading(false);
       }

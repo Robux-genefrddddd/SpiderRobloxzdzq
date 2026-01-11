@@ -9,7 +9,7 @@ if (!admin.apps.length) {
   if (!serviceAccountKey) {
     throw new Error(
       "FIREBASE_SERVICE_ACCOUNT_KEY environment variable is not set. " +
-        "This is required for server-side Firebase operations (Netlify functions, server routes)."
+        "This is required for server-side Firebase operations (Netlify functions, server routes).",
     );
   }
 
@@ -22,7 +22,7 @@ if (!admin.apps.length) {
     });
   } catch (error) {
     throw new Error(
-      `Failed to parse FIREBASE_SERVICE_ACCOUNT_KEY: ${error instanceof Error ? error.message : String(error)}`
+      `Failed to parse FIREBASE_SERVICE_ACCOUNT_KEY: ${error instanceof Error ? error.message : String(error)}`,
     );
   }
 }

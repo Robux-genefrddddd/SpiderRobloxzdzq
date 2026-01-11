@@ -1,34 +1,40 @@
 # Token System Documentation
 
 ## Overview
+
 Complete replacement of PayPal payment system with a native token-based currency system.
 
 ## Key Features
 
 ### 1. **Token Balance Display**
+
 - Located in top-right header next to Display Name
 - Shows Robux logo + token count
 - Click to open currency logo selector
 - Same styling as user profile button
 
 ### 2. **Daily Login Bonus**
+
 - Users receive **+5 tokens** every day they log in
 - Automatic claim on login
 - Tracked in `dailyBonuses` collection
 - Consecutive day tracking for future multipliers
 
 ### 3. **New User Initialization**
+
 - New users start with **100 starter tokens**
 - Wallet automatically created on first login
 - Stored in `tokenWallets` collection
 
 ### 4. **Asset Purchases**
+
 - All assets priced in tokens
 - Conversion: 1 USD = 100 tokens
 - **100% of tokens go directly to creator** (no platform fees)
 - Transactions stored in `tokenTransactions` collection
 
 ### 5. **Currency Logo Selection**
+
 - Users can choose from 10 different currency symbols
 - Selection saved to Firebase
 - Updates display throughout the site
@@ -55,6 +61,7 @@ client/
 ## Database Collections
 
 ### `tokenWallets`
+
 ```typescript
 {
   userId: string;
@@ -68,6 +75,7 @@ client/
 ```
 
 ### `tokenTransactions`
+
 ```typescript
 {
   id: string;
@@ -85,6 +93,7 @@ client/
 ```
 
 ### `dailyBonuses`
+
 ```typescript
 {
   userId: string;
@@ -97,6 +106,7 @@ client/
 ## Usage Examples
 
 ### Claim Daily Bonus
+
 ```typescript
 import { claimDailyBonus } from "@/lib/dailyBonusService";
 
@@ -107,6 +117,7 @@ if (result.claimed) {
 ```
 
 ### Purchase Asset
+
 ```typescript
 import { purchaseAsset } from "@/lib/tokenService";
 
@@ -117,11 +128,12 @@ const transaction = await purchaseAsset(
   productName,
   tokenAmount,
   creatorName,
-  creatorEmail
+  creatorEmail,
 );
 ```
 
 ### Add Tokens (Admin)
+
 ```typescript
 import { addTokens } from "@/lib/tokenService";
 
@@ -129,6 +141,7 @@ await addTokens(userId, 50, "Reward for contest win");
 ```
 
 ### Get Token Balance
+
 ```typescript
 import { getTokenBalance, useTokenWallet } from "@/lib/tokenService";
 
@@ -142,30 +155,38 @@ const { wallet, getCurrencyEmoji } = useTokenWallet(userId);
 ## Configuration
 
 ### Daily Bonus Amount
+
 Edit `client/lib/dailyBonusService.ts`:
+
 ```typescript
 const DAILY_BONUS_AMOUNT = 5; // Change this value
 ```
 
 ### New User Starting Tokens
+
 Edit `client/lib/initializeNewUser.ts`:
+
 ```typescript
 const INITIAL_TOKEN_AMOUNT = 100; // Change this value
 ```
 
 ### Token to USD Conversion
+
 Edit `client/components/TokenCheckoutModal.tsx`:
+
 ```typescript
 const tokenPrice = Math.ceil((asset.price || 0) * 100); // 1 USD = 100 tokens
 ```
 
 ## No Platform Fees
+
 - **100% of tokens go directly to creators**
 - No 30% platform cut
 - Fair distribution model
 - Creators keep all earnings
 
 ## Future Enhancements
+
 - [ ] Token withdrawal system
 - [ ] Marketplace for trading tokens
 - [ ] Leaderboards (highest earners)
@@ -174,6 +195,7 @@ const tokenPrice = Math.ceil((asset.price || 0) * 100); // 1 USD = 100 tokens
 - [ ] Creator level tiers with bonus multipliers
 
 ## Notes
+
 - Daily bonus resets at midnight UTC
 - Consecutive day counter resets if user misses a day
 - All transactions are immutable once recorded

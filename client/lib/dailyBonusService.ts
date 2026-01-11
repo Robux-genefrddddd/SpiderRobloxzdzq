@@ -48,11 +48,7 @@ export async function claimDailyBonus(userId: string): Promise<{
   try {
     const record = await getDailyBonusRecord(userId);
     const now = new Date();
-    const today = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate(),
-    );
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
     // If no record exists, create one and give bonus
     if (!record) {
@@ -70,11 +66,7 @@ export async function claimDailyBonus(userId: string): Promise<{
       });
 
       // Add tokens to wallet
-      await addTokens(
-        userId,
-        DAILY_BONUS_AMOUNT,
-        "Daily login bonus",
-      );
+      await addTokens(userId, DAILY_BONUS_AMOUNT, "Daily login bonus");
 
       return {
         claimed: true,
@@ -107,19 +99,15 @@ export async function claimDailyBonus(userId: string): Promise<{
     const yesterday = new Date(today);
     yesterday.setDate(yesterday.getDate() - 1);
 
-    const isConsecutive =
-      lastBonusDate.getTime() === yesterday.getTime();
-    const newConsecutiveDays = isConsecutive
-      ? record.consecutiveDays + 1
-      : 1;
+    const isConsecutive = lastBonusDate.getTime() === yesterday.getTime();
+    const newConsecutiveDays = isConsecutive ? record.consecutiveDays + 1 : 1;
 
     // Update record
     const docRef = doc(db, DAILY_BONUS_COLLECTION, userId);
     await setDoc(docRef, {
       userId,
       lastBonusDate: Timestamp.now(),
-      totalBonusEarned:
-        record.totalBonusEarned + DAILY_BONUS_AMOUNT,
+      totalBonusEarned: record.totalBonusEarned + DAILY_BONUS_AMOUNT,
       consecutiveDays: newConsecutiveDays,
     });
 

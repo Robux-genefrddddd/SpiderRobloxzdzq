@@ -192,9 +192,14 @@ export function TokenCheckoutModal({
             }`}
           >
             <div className="flex items-center gap-2 mb-2">
-              <Zap size={16} className={hasEnoughTokens ? "text-green-400" : "text-red-400"} />
+              <Zap
+                size={16}
+                className={hasEnoughTokens ? "text-green-400" : "text-red-400"}
+              />
               <span className="text-sm font-semibold">
-                {hasEnoughTokens ? "Balance sufficient" : "Insufficient balance"}
+                {hasEnoughTokens
+                  ? "Balance sufficient"
+                  : "Insufficient balance"}
               </span>
             </div>
             <p className="text-xs text-foreground/80">
@@ -223,7 +228,8 @@ export function TokenCheckoutModal({
               ✓ 100% goes to creator
             </p>
             <p className="text-xs text-foreground/70">
-              The creator receives all {tokenPrice} {currencyEmoji} from this purchase with no fees.
+              The creator receives all {tokenPrice} {currencyEmoji} from this
+              purchase with no fees.
             </p>
           </div>
 

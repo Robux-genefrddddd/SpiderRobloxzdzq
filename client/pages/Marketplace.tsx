@@ -266,19 +266,19 @@ export default function Marketplace() {
         </div>
       </div>
 
-      {/* Purchase Modal */}
+      {/* Token Purchase Modal */}
       {selectedAssetForPurchase && (
-        <PurchaseCheckoutModal
+        <TokenCheckoutModal
           asset={selectedAssetForPurchase}
           isOpen={showPurchaseModal}
           onClose={() => {
             setShowPurchaseModal(false);
             setSelectedAssetForPurchase(null);
           }}
-          onSuccess={(orderId) => {
+          onSuccess={(transactionId) => {
             setShowPurchaseModal(false);
             setSelectedAssetForPurchase(null);
-            // Optionally navigate to order page or asset detail
+            // Transaction completed, user will be redirected to asset page
           }}
         />
       )}

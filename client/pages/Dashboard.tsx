@@ -214,9 +214,10 @@ export default function Dashboard() {
                 <p className="text-xs text-muted-foreground mb-1">
                   Total Earnings
                 </p>
-                <p className="text-lg font-semibold">
-                  ${stats.totalEarnings.toFixed(0)}
-                </p>
+                <div className="flex items-center gap-1.5">
+                  <p className="text-lg font-semibold">{stats.totalEarnings}</p>
+                  <span className="text-xl">{getCurrencyEmoji()}</span>
+                </div>
               </div>
               <div className="border border-border/60 rounded-lg p-3 bg-card/50">
                 <p className="text-xs text-muted-foreground mb-1">

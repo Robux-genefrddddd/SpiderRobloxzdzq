@@ -198,7 +198,7 @@ export function TokenCheckoutModal({
               </span>
             </div>
             <p className="text-xs text-foreground/80">
-              You have:{" "}
+              Your balance:{" "}
               <span className="font-bold">
                 {Math.floor(wallet?.balance || 0)} {currencyEmoji}
               </span>
@@ -215,6 +215,16 @@ export function TokenCheckoutModal({
                 {currencyName}
               </p>
             )}
+          </div>
+
+          {/* Creator Earnings Info */}
+          <div className="p-4 rounded-lg border border-green-500/20 bg-green-500/5">
+            <p className="text-xs text-green-400 font-semibold mb-1">
+              ✓ 100% goes to creator
+            </p>
+            <p className="text-xs text-foreground/70">
+              The creator receives all {tokenPrice} {currencyEmoji} from this purchase with no fees.
+            </p>
           </div>
 
           {/* Features/Benefits */}

@@ -66,6 +66,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             });
           }
 
+          // Claim daily bonus (do this in background, don't block auth)
+          claimDailyBonus(authUser.uid).catch((err) => {
+            console.error("Error claiming daily bonus:", err);
+          });
+
           // Subscribe to real-time notifications
           notificationsUnsub = notificationService.subscribeToUserNotifications(
             authUser.uid,

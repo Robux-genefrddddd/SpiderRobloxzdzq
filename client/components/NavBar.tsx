@@ -117,27 +117,12 @@ export function NavBar() {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 flex-shrink-0">
-            {isAuthenticated && userProfile && wallet && (
-              <>
-                <button
-                  onClick={() => setTokenSelectorOpen(true)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 bg-gradient-to-r from-primary/10 to-primary/5 border border-primary/20 rounded-lg hover:border-primary/40 hover:bg-primary/15 transition-all duration-200 group cursor-pointer"
-                  title="Click to change currency logo"
-                >
-                  <span className="text-lg">{getCurrencyEmoji()}</span>
-                  <span className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
-                    {Math.floor(wallet.balance)}
-                  </span>
-                </button>
-                <TokenLogoSelector
-                  isOpen={tokenSelectorOpen}
-                  onOpenChange={setTokenSelectorOpen}
-                  currentLogoId={wallet.currencyLogo}
-                  balance={wallet.balance}
-                  onLogoChange={updateLogo}
-                />
-              </>
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            {isAuthenticated && user && (
+              <TokenBalance
+                userId={user.uid}
+                robuxLogoUrl="https://www.roblox.com/favicon.ico"
+              />
             )}
 
             {isAuthenticated && userProfile ? (

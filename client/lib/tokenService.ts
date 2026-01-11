@@ -153,7 +153,7 @@ export async function updateCurrencyLogo(
 }
 
 /**
- * Process a token purchase/transfer
+ * Process a token purchase/transfer (NO PLATFORM FEES - 100% to creator)
  */
 export async function purchaseAsset(
   buyerId: string,
@@ -205,7 +205,7 @@ export async function purchaseAsset(
       updatedAt: Timestamp.now(),
     });
 
-    // Update creator's wallet (add tokens)
+    // Update creator's wallet (add 100% of tokens - NO PLATFORM FEES)
     const creatorRef = doc(db, WALLETS_COLLECTION, creatorId);
     const creatorWallet = await getUserWallet(creatorId);
 

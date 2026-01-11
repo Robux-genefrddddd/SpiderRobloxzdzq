@@ -30,6 +30,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { RoleBadge } from "@/components/RoleBadge";
 import { useUnreadTicketCount } from "@/hooks/useNotifications";
+import { useTokenWallet } from "@/hooks/useTokens";
+import { TokenLogoSelector } from "@/components/TokenLogoSelector";
+import { TokenBalance } from "@/components/TokenBalance";
 
 const menuItemVariants = {
   hidden: { opacity: 0, x: -20 },
@@ -109,6 +112,13 @@ export function NavBar() {
           </div>
 
           <div className="flex items-center gap-1.5 flex-shrink-0">
+            {isAuthenticated && user && (
+              <TokenBalance
+                userId={user.uid}
+                robuxLogoUrl="https://www.roblox.com/favicon.ico"
+              />
+            )}
+
             {isAuthenticated && userProfile ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>

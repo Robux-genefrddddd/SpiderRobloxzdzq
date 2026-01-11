@@ -49,6 +49,7 @@ import {
   cancelScheduledUpload,
   getTimeRemaining,
 } from "@/lib/scheduledUploadService";
+import { useTokenWallet, useTokenEarnings } from "@/hooks/useTokens";
 import { toast } from "sonner";
 import { Loader } from "@/components/ui/loader";
 
@@ -60,6 +61,8 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const { userProfile, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
+  const { wallet, getCurrencyEmoji } = useTokenWallet(user?.uid);
+  const { totalEarnings, completedSales } = useTokenEarnings(user?.uid);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
   const [editingAsset, setEditingAsset] = useState<Asset | null>(null);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
@@ -146,13 +149,11 @@ export default function Dashboard() {
   };
 
   const stats = {
-    totalEarnings: assets.reduce(
-      (sum, asset) => sum + (asset.price || 0) * asset.downloads,
-      0,
-    ),
+    totalEarnings: Math.floor(totalEarnings),
     totalDownloads: assets.reduce((sum, asset) => sum + asset.downloads, 0),
     publishedCount: assets.filter((a) => a.status === "published").length,
     draftCount: assets.filter((a) => a.status === "draft").length,
+    completedSales,
   };
 
   if (!isAuthenticated) {
@@ -213,9 +214,10 @@ export default function Dashboard() {
                 <p className="text-xs text-muted-foreground mb-1">
                   Total Earnings
                 </p>
-                <p className="text-lg font-semibold">
-                  ${stats.totalEarnings.toFixed(0)}
-                </p>
+                <div className="flex items-center gap-1.5">
+                  <p className="text-lg font-semibold">{stats.totalEarnings}</p>
+                  <span className="text-xl">{getCurrencyEmoji()}</span>
+                </div>
               </div>
               <div className="border border-border/60 rounded-lg p-3 bg-card/50">
                 <p className="text-xs text-muted-foreground mb-1">
@@ -267,6 +269,14 @@ export default function Dashboard() {
                         </div>
                       </div>
                       <div className="flex items-center gap-4 text-right text-sm">
+                        <div>
+                          <p className="font-medium">
+                            {Math.ceil((asset.price || 0) * 100)}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            tokens
+                          </p>
+                        </div>
                         <div>
                           <p className="font-medium">{asset.downloads}</p>
                           <p className="text-xs text-muted-foreground">

@@ -6,6 +6,8 @@ import {
   getUserProfile,
 } from "@/lib/auth";
 import * as notificationService from "@/lib/notificationService";
+import { claimDailyBonus } from "@/lib/dailyBonusService";
+import { ensureUserWallet } from "@/lib/initializeNewUser";
 import { Notification } from "@shared/api";
 
 interface UserProfile {
@@ -64,6 +66,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               role: "member",
             });
           }
+
+          // Initialize wallet for new users (only if doesn't exist)
+          ensureUserWallet(authUser.uid).catch((err) => {
+            console.error("Error initializing wallet:", err);
+          });
+
+          // Claim daily bonus (do this in background, don't block auth)
+          claimDailyBonus(authUser.uid).catch((err) => {
+            console.error("Error claiming daily bonus:", err);
+          });
 
           // Subscribe to real-time notifications
           notificationsUnsub = notificationService.subscribeToUserNotifications(

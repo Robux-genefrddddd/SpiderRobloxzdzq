@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { AssetCard } from "@/components/AssetCard";
-import { PurchaseCheckoutModal } from "@/components/PurchaseCheckoutModal";
+import { TokenCheckoutModal } from "@/components/TokenCheckoutModal";
 import {
   Search,
   X,
@@ -266,19 +266,19 @@ export default function Marketplace() {
         </div>
       </div>
 
-      {/* Purchase Modal */}
+      {/* Token Purchase Modal */}
       {selectedAssetForPurchase && (
-        <PurchaseCheckoutModal
+        <TokenCheckoutModal
           asset={selectedAssetForPurchase}
           isOpen={showPurchaseModal}
           onClose={() => {
             setShowPurchaseModal(false);
             setSelectedAssetForPurchase(null);
           }}
-          onSuccess={(orderId) => {
+          onSuccess={(transactionId) => {
             setShowPurchaseModal(false);
             setSelectedAssetForPurchase(null);
-            // Optionally navigate to order page or asset detail
+            // Transaction completed, user will be redirected to asset page
           }}
         />
       )}

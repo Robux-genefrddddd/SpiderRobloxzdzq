@@ -49,6 +49,7 @@ import {
   cancelScheduledUpload,
   getTimeRemaining,
 } from "@/lib/scheduledUploadService";
+import { useTokenWallet, useTokenEarnings } from "@/hooks/useTokens";
 import { toast } from "sonner";
 import { Loader } from "@/components/ui/loader";
 

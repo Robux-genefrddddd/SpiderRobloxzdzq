@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { AssetCard } from "@/components/AssetCard";
-import { PurchaseCheckoutModal } from "@/components/PurchaseCheckoutModal";
+import { TokenCheckoutModal } from "@/components/TokenCheckoutModal";
 import {
   Search,
   X,

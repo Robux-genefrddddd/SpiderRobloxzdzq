@@ -7,6 +7,7 @@ import {
 } from "@/lib/auth";
 import * as notificationService from "@/lib/notificationService";
 import { claimDailyBonus } from "@/lib/dailyBonusService";
+import { ensureUserWallet } from "@/lib/initializeNewUser";
 import { Notification } from "@shared/api";
 
 interface UserProfile {

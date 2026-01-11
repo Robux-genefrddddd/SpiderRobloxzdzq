@@ -61,6 +61,8 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const { userProfile, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
+  const { wallet, getCurrencyEmoji } = useTokenWallet(user?.uid);
+  const { totalEarnings, completedSales } = useTokenEarnings(user?.uid);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
   const [editingAsset, setEditingAsset] = useState<Asset | null>(null);
   const [editDialogOpen, setEditDialogOpen] = useState(false);

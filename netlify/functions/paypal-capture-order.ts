@@ -1,5 +1,5 @@
 import { Handler } from "@netlify/functions";
-import { db } from "../../server/firebase-admin";
+import { db } from "../server/firebase-admin";
 
 /**
  * Netlify Function: Capture PayPal Order

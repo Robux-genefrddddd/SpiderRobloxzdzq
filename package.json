@@ -24,6 +24,7 @@
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
     "firebase": "^12.7.0",
+    "firebase-admin": "^13.6.0",
     "multer": "^2.0.2",
     "onnxruntime-node": "^1.23.2",
     "sharp": "^0.34.5",

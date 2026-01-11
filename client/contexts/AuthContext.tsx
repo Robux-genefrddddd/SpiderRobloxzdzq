@@ -67,6 +67,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             });
           }
 
+          // Initialize wallet for new users (only if doesn't exist)
+          ensureUserWallet(authUser.uid).catch((err) => {
+            console.error("Error initializing wallet:", err);
+          });
+
           // Claim daily bonus (do this in background, don't block auth)
           claimDailyBonus(authUser.uid).catch((err) => {
             console.error("Error claiming daily bonus:", err);

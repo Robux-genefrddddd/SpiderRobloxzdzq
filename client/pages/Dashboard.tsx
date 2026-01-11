@@ -149,13 +149,11 @@ export default function Dashboard() {
   };
 
   const stats = {
-    totalEarnings: assets.reduce(
-      (sum, asset) => sum + (asset.price || 0) * asset.downloads,
-      0,
-    ),
+    totalEarnings: Math.floor(totalEarnings),
     totalDownloads: assets.reduce((sum, asset) => sum + asset.downloads, 0),
     publishedCount: assets.filter((a) => a.status === "published").length,
     draftCount: assets.filter((a) => a.status === "draft").length,
+    completedSales,
   };
 
   if (!isAuthenticated) {

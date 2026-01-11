@@ -6,6 +6,7 @@ import {
   getUserProfile,
 } from "@/lib/auth";
 import * as notificationService from "@/lib/notificationService";
+import { claimDailyBonus } from "@/lib/dailyBonusService";
 import { Notification } from "@shared/api";
 
 interface UserProfile {

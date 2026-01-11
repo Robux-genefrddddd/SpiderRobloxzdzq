@@ -270,6 +270,14 @@ export default function Dashboard() {
                       </div>
                       <div className="flex items-center gap-4 text-right text-sm">
                         <div>
+                          <p className="font-medium">
+                            {Math.ceil((asset.price || 0) * 100)}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            tokens
+                          </p>
+                        </div>
+                        <div>
                           <p className="font-medium">{asset.downloads}</p>
                           <p className="text-xs text-muted-foreground">
                             downloads

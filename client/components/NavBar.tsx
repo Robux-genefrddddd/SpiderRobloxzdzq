@@ -30,6 +30,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { RoleBadge } from "@/components/RoleBadge";
 import { useUnreadTicketCount } from "@/hooks/useNotifications";
+import { useTokenWallet } from "@/hooks/useTokens";
+import { TokenLogoSelector } from "@/components/TokenLogoSelector";
 
 const menuItemVariants = {
   hidden: { opacity: 0, x: -20 },

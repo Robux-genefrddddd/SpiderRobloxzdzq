@@ -48,9 +48,15 @@ const menuItemVariants = {
 
 export function NavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [tokenSelectorOpen, setTokenSelectorOpen] = useState(false);
   const { isAuthenticated, userProfile, loading, unreadCount, user } =
     useAuth();
   const { count: unreadTickets } = useUnreadTicketCount(user?.uid);
+  const {
+    wallet,
+    updateLogo,
+    getCurrencyEmoji,
+  } = useTokenWallet(user?.uid);
 
   const handleLogout = async () => {
     try {

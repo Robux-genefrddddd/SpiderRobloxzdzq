@@ -111,6 +111,31 @@ export async function getUserWallet(
 }
 
 /**
+ * Subscribe to real-time wallet updates
+ */
+export function subscribeToWallet(
+  userId: string,
+  callback: (wallet: TokenWallet | null) => void,
+): () => void {
+  const docRef = doc(db, WALLETS_COLLECTION, userId);
+
+  const unsubscribe = onSnapshot(docRef, (docSnap) => {
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      callback({
+        ...data,
+        createdAt: data.createdAt?.toDate?.() || new Date(),
+        updatedAt: data.updatedAt?.toDate?.() || new Date(),
+      } as TokenWallet);
+    } else {
+      callback(null);
+    }
+  });
+
+  return unsubscribe;
+}
+
+/**
  * Get user's token balance
  */
 export async function getTokenBalance(userId: string): Promise<number> {

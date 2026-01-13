@@ -6,6 +6,7 @@ import {
   type TokenWallet,
   subscribeToTokenBalance,
   subscribeToWallet,
+  subscribeToEarnings,
 } from "@/lib/tokenService";
 
 export function useTokenBalance(userId: string | undefined) {
@@ -103,22 +104,28 @@ export function useTokenEarnings(userId: string | undefined) {
       return;
     }
 
-    const fetchEarnings = async () => {
+    // Subscribe to real-time earnings updates
+    const unsubscribe = subscribeToEarnings(userId, (newEarnings) => {
+      setEarnings(newEarnings);
+      setError(null);
+      setLoading(false);
+    });
+
+    // Initial fetch fallback
+    (async () => {
       try {
-        setLoading(true);
         const data = await getUserEarnings(userId);
         setEarnings(data);
-        setError(null);
+        setLoading(false);
       } catch (err) {
         setError(
           err instanceof Error ? err.message : "Failed to load earnings",
         );
-      } finally {
         setLoading(false);
       }
-    };
+    })();
 
-    fetchEarnings();
+    return unsubscribe;
   }, [userId]);
 
   return { ...earnings, loading, error };

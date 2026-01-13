@@ -10,6 +10,7 @@ import {
   getDocs,
   Timestamp,
   increment,
+  onSnapshot,
 } from "firebase/firestore";
 
 export interface TokenTransaction {
@@ -120,6 +121,27 @@ export async function getTokenBalance(userId: string): Promise<number> {
     console.error("Error getting token balance:", error);
     return 0;
   }
+}
+
+/**
+ * Subscribe to real-time token balance updates
+ */
+export function subscribeToTokenBalance(
+  userId: string,
+  callback: (balance: number) => void,
+): () => void {
+  const docRef = doc(db, WALLETS_COLLECTION, userId);
+
+  const unsubscribe = onSnapshot(docRef, (docSnap) => {
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      callback(data.balance || 0);
+    } else {
+      callback(0);
+    }
+  });
+
+  return unsubscribe;
 }
 
 

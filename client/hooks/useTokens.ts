@@ -2,10 +2,8 @@ import { useState, useEffect } from "react";
 import {
   getTokenBalance,
   getUserWallet,
-  updateCurrencyLogo,
   getUserEarnings,
   type TokenWallet,
-  CURRENCY_LOGOS,
 } from "@/lib/tokenService";
 
 export function useTokenBalance(userId: string | undefined) {
@@ -67,37 +65,10 @@ export function useTokenWallet(userId: string | undefined) {
     fetchWallet();
   }, [userId]);
 
-  const updateLogo = async (logoId: string) => {
-    if (!userId) return;
-    try {
-      await updateCurrencyLogo(userId, logoId);
-      // Update local state
-      if (wallet) {
-        setWallet({ ...wallet, currencyLogo: logoId });
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to update logo");
-      throw err;
-    }
-  };
-
-  const getCurrencyEmoji = () => {
-    const logo = CURRENCY_LOGOS.find((l) => l.id === wallet?.currencyLogo);
-    return logo?.emoji || "🪙";
-  };
-
-  const getCurrencyName = () => {
-    const logo = CURRENCY_LOGOS.find((l) => l.id === wallet?.currencyLogo);
-    return logo?.name || "Coins";
-  };
-
   return {
     wallet,
     loading,
     error,
-    updateLogo,
-    getCurrencyEmoji,
-    getCurrencyName,
   };
 }
 

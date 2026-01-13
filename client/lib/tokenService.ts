@@ -31,7 +31,6 @@ export interface TokenWallet {
   balance: number;
   totalEarned: number;
   totalSpent: number;
-  currencyLogo: string; // emoji or icon id
   createdAt: Date;
   updatedAt: Date;
 }
@@ -55,19 +54,8 @@ const WALLETS_COLLECTION = "tokenWallets";
 const TRANSACTIONS_COLLECTION = "tokenTransactions";
 const TOKEN_ASSETS_COLLECTION = "tokenAssets";
 
-// Default currency logos
-export const CURRENCY_LOGOS = [
-  { id: "coin", emoji: "🪙", name: "Coin" },
-  { id: "star", emoji: "⭐", name: "Star" },
-  { id: "gem", emoji: "💎", name: "Gem" },
-  { id: "heart", emoji: "❤️", name: "Heart" },
-  { id: "fire", emoji: "🔥", name: "Fire" },
-  { id: "lightning", emoji: "⚡", name: "Lightning" },
-  { id: "moon", emoji: "🌙", name: "Moon" },
-  { id: "sun", emoji: "☀️", name: "Sun" },
-  { id: "crown", emoji: "👑", name: "Crown" },
-  { id: "rocket", emoji: "🚀", name: "Rocket" },
-];
+// Robux is the only currency logo
+export const ROBUX_LOGO = "robux";
 
 /**
  * Initialize wallet for new user

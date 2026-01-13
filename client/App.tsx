@@ -38,6 +38,7 @@ import GroupDetail from "./pages/GroupDetail";
 import Messages from "./pages/Messages";
 import BanNotice from "./pages/BanNotice";
 import CreatorProfile from "./pages/CreatorProfile";
+import RobloxCallback from "./pages/RobloxCallback";
 import { useEffect, ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -161,6 +162,7 @@ const App = () => (
                 </Layout>
               }
             />
+            <Route path="/auth/roblox/callback" element={<RobloxCallback />} />
             <Route
               path="/dashboard"
               element={

@@ -9,6 +9,10 @@ import {
   handleNSFWStats,
   handleNSFWAuditLogs,
 } from "./routes/nsfw-check";
+import {
+  handleTokenExchange,
+  handleRobloxSignIn,
+} from "./routes/roblox-auth";
 
 // Configure multer for in-memory file uploads
 const memoryStorage = multer.memoryStorage();
@@ -56,6 +60,13 @@ export function createServer() {
 
   // GET /api/nsfw-check/audit-logs - Get audit logs (admin)
   app.get("/api/nsfw-check/audit-logs", handleNSFWAuditLogs);
+
+  // Roblox OAuth Routes
+  // POST /api/auth/roblox/token - Exchange authorization code for access token
+  app.post("/api/auth/roblox/token", handleTokenExchange);
+
+  // POST /api/auth/roblox/signin - Sign in with Roblox account
+  app.post("/api/auth/roblox/signin", handleRobloxSignIn);
 
   return app;
 }

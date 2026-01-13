@@ -34,9 +34,7 @@ export function useTokenBalance(userId: string | undefined) {
         setBalance(bal);
         setLoading(false);
       } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Failed to load balance",
-        );
+        setError(err instanceof Error ? err.message : "Failed to load balance");
         setLoading(false);
       }
     })();
@@ -72,9 +70,7 @@ export function useTokenWallet(userId: string | undefined) {
         setWallet(w);
         setLoading(false);
       } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Failed to load wallet",
-        );
+        setError(err instanceof Error ? err.message : "Failed to load wallet");
         setLoading(false);
       }
     })();

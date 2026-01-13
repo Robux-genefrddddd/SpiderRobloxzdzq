@@ -61,9 +61,7 @@ export function TokenCheckoutModal({
         userProfile?.email || user.email || "",
       );
 
-      toast.success(
-        `Purchase successful! You spent ${tokenPrice} Robux`,
-      );
+      toast.success(`Purchase successful! You spent ${tokenPrice} Robux`);
 
       onSuccess(transaction.id);
       onClose();
@@ -211,10 +209,7 @@ export function TokenCheckoutModal({
               </span>
             </p>
             <p className="text-xs text-foreground/80 mt-1">
-              Cost:{" "}
-              <span className="font-bold">
-                {tokenPrice} Robux
-              </span>
+              Cost: <span className="font-bold">{tokenPrice} Robux</span>
             </p>
             {wallet && wallet.balance < tokenPrice && (
               <p className="text-xs text-red-400 mt-2">
@@ -229,8 +224,8 @@ export function TokenCheckoutModal({
               ✓ 100% goes to creator
             </p>
             <p className="text-xs text-foreground/70">
-              The creator receives all {tokenPrice} Robux from this
-              purchase with no fees.
+              The creator receives all {tokenPrice} Robux from this purchase
+              with no fees.
             </p>
           </div>
 

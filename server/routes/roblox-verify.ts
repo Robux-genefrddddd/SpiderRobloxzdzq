@@ -115,9 +115,7 @@ export const verifyBioCode: RequestHandler = async (req, res) => {
     const { code, username } = req.body;
 
     if (!code || !username) {
-      return res
-        .status(400)
-        .json({ error: "Code and username are required" });
+      return res.status(400).json({ error: "Code and username are required" });
     }
 
     // Step 1: Check if verification code exists and is valid
@@ -212,32 +210,32 @@ export const verifyBioCode: RequestHandler = async (req, res) => {
       });
 
       // Create user document in Firestore
-      await adminDb.collection("users").doc(firebaseUser.uid).set({
-        uid: firebaseUser.uid,
-        email: firebaseUser.email,
-        username: robloxUser.name,
-        displayName: robloxUser.displayName,
-        robloxId: userId.toString(),
-        robloxUsername: robloxUser.name,
-        role: "member",
-        profileImage: `https://www.roblox.com/thumbs/avatar.ashx?userid=${userId}&width=420&height=420&format=Png`,
-        isBanned: false,
-        createdAt: Timestamp.now(),
-        updatedAt: Timestamp.now(),
-      });
-
-      // Initialize wallet for new user
       await adminDb
-        .collection("tokenWallets")
+        .collection("users")
         .doc(firebaseUser.uid)
         .set({
-          userId: firebaseUser.uid,
-          balance: 100, // Starter tokens
-          totalEarned: 100,
-          totalSpent: 0,
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          username: robloxUser.name,
+          displayName: robloxUser.displayName,
+          robloxId: userId.toString(),
+          robloxUsername: robloxUser.name,
+          role: "member",
+          profileImage: `https://www.roblox.com/thumbs/avatar.ashx?userid=${userId}&width=420&height=420&format=Png`,
+          isBanned: false,
           createdAt: Timestamp.now(),
           updatedAt: Timestamp.now(),
         });
+
+      // Initialize wallet for new user
+      await adminDb.collection("tokenWallets").doc(firebaseUser.uid).set({
+        userId: firebaseUser.uid,
+        balance: 100, // Starter tokens
+        totalEarned: 100,
+        totalSpent: 0,
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now(),
+      });
     }
 
     // Step 7: Create custom Firebase token
@@ -258,6 +256,8 @@ export const verifyBioCode: RequestHandler = async (req, res) => {
     });
   } catch (error) {
     console.error("Verification error:", error);
-    res.status(500).json({ error: "Verification failed", details: String(error) });
+    res
+      .status(500)
+      .json({ error: "Verification failed", details: String(error) });
   }
 };

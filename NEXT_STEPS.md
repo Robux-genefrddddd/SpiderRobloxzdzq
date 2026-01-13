@@ -12,6 +12,7 @@
 ## 📋 What You Need To Do
 
 ### Step 1: Get Roblox OAuth Credentials (5 mins)
+
 1. Go to https://create.roblox.com/credentials
 2. Create new "OAuth 2.0 Credentials"
 3. Name it "RbxAssets"
@@ -20,6 +21,7 @@
    - **Client Secret** (keep it secret!)
 
 ### Step 2: Set Redirect URI (1 min)
+
 - For local testing: `http://localhost:5173/auth/roblox/callback`
 - For production: `https://yourdomain.com/auth/roblox/callback`
 
@@ -48,6 +50,7 @@ npm run dev
 ## ✨ What It Looks Like Now
 
 ### Login Page
+
 ```
 🎮 RbxAssets
 Sign In
@@ -62,6 +65,7 @@ or
 ```
 
 ### Register Page
+
 ```
 🎮 RbxAssets
 Get Started
@@ -91,17 +95,20 @@ When deploying to production:
 ## 🔧 Troubleshooting
 
 ### "Invalid Redirect URI" Error
+
 - Check Roblox settings: URI must exactly match your app URL
 - Remember to include `/auth/roblox/callback` at the end
 - Local: `http://localhost:5173/auth/roblox/callback` ✓
 - Production: `https://yourdomain.com/auth/roblox/callback` ✓
 
 ### Can't Get Client ID/Secret
+
 - Make sure you have a Roblox Developer Account
 - Visit https://create.roblox.com/credentials
 - If you don't see OAuth 2.0, click "Create Credentials" first
 
 ### Login Button Doesn't Work
+
 - Check `.env.local` file has correct Client ID
 - Check server is running (`npm run dev`)
 - Check browser console for errors
@@ -110,6 +117,7 @@ When deploying to production:
 ## 📚 More Info
 
 See detailed docs:
+
 - `ROBLOX_OAUTH_SETUP.md` - Full technical setup
 - `ROBLOX_LOGIN_CONFIGURATION.md` - Configuration details
 
@@ -136,4 +144,3 @@ Once all checked, you're ready to deploy! 🚀
 ---
 
 Need help? Check the logs for error messages, or see `ROBLOX_OAUTH_SETUP.md` for detailed troubleshooting!
-

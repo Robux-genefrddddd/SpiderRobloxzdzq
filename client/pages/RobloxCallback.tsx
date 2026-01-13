@@ -56,8 +56,7 @@ export default function RobloxCallback() {
           throw new Error("Failed to sign in with Roblox account");
         }
 
-        const { token: customToken, isNewUser } =
-          await signInResponse.json();
+        const { token: customToken, isNewUser } = await signInResponse.json();
 
         // Step 3: Sign in to Firebase with custom token
         await signInWithCustomToken(auth, customToken);

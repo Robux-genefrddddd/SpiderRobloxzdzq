@@ -3,17 +3,20 @@
 ## What's Changed
 
 ### 1. **NavBar Logo Fixed** ✓
+
 - Removed user avatar from NavBar
 - Now displays only username + role badge
 - User profile logo removed
 
 ### 2. **Login & Register Pages** ✓
+
 - **Completely redesigned** with Roblox OAuth only
 - No email/password forms
 - Single button: "Sign In with Roblox"
 - One-click registration
 
 ### 3. **Roblox OAuth Flow** ✓
+
 - Users redirect to Roblox for authentication
 - Callback page handles token exchange
 - Automatic account creation for new users
@@ -52,12 +55,14 @@ ROBLOX_OAUTH_CLIENT_SECRET=your_client_secret_from_roblox
 ## File Changes
 
 ### New Files
+
 - ✅ `client/lib/robloxOAuth.ts` - Roblox OAuth client
 - ✅ `client/pages/RobloxCallback.tsx` - OAuth callback handler
 - ✅ `server/routes/roblox-auth.ts` - OAuth backend handler
 - ✅ `ROBLOX_OAUTH_SETUP.md` - Detailed setup guide
 
 ### Modified Files
+
 - ✅ `client/pages/Login.tsx` - Roblox OAuth only
 - ✅ `client/pages/Register.tsx` - Roblox OAuth only
 - ✅ `client/components/NavBar.tsx` - Removed avatar
@@ -68,6 +73,7 @@ ROBLOX_OAUTH_CLIENT_SECRET=your_client_secret_from_roblox
 ## How It Works
 
 ### Registration/Login Flow
+
 ```
 User clicks "Sign In with Roblox"
          ↓
@@ -91,6 +97,7 @@ Redirected to /dashboard
 ## User Data
 
 When a user signs in, they get:
+
 - ✅ Roblox profile picture
 - ✅ Roblox username
 - ✅ Roblox display name
@@ -123,16 +130,19 @@ npm run dev
 ## Troubleshooting
 
 **"Invalid redirect URI"**
+
 - Check Roblox OAuth settings exactly match your app URL
 - Local: `http://localhost:5173/auth/roblox/callback`
 - Production: `https://yourdomain.com/auth/roblox/callback`
 
 **"Failed to exchange code"**
+
 - Verify Client ID and Secret are correct
 - Check server environment variables are set
 - Check Firebase Admin SDK configuration
 
 **"User not created"**
+
 - Verify Firestore Rules allow user creation
 - Check Firebase project is properly configured
 - See `ROBLOX_OAUTH_SETUP.md` for details
@@ -140,11 +150,13 @@ npm run dev
 ## What Users See
 
 ### Login Page
+
 - RbxAssets logo
 - "Sign In with Roblox" button
 - Link to register
 
 ### Register Page
+
 - RbxAssets logo
 - Benefits list (earnings, access, etc.)
 - "Sign Up with Roblox" button
@@ -152,6 +164,7 @@ npm run dev
 - Privacy note
 
 ### After OAuth
+
 - User lands on Dashboard
 - Robux balance displayed
 - Can upload/sell assets immediately
@@ -164,4 +177,3 @@ npm run dev
 3. ✅ Deploy code
 4. ✅ Test login/register
 5. ✅ Done! Platform now Roblox-only
-

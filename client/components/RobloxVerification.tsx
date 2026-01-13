@@ -231,7 +231,9 @@ export function RobloxVerification({ onSuccess }: RobloxVerificationProps) {
             />
             <div>
               <p className="text-sm font-semibold">{robloxUser.displayName}</p>
-              <p className="text-xs text-muted-foreground">@{robloxUser.username}</p>
+              <p className="text-xs text-muted-foreground">
+                @{robloxUser.username}
+              </p>
             </div>
           </div>
         )}
@@ -310,7 +312,9 @@ export function RobloxVerification({ onSuccess }: RobloxVerificationProps) {
             />
             <div className="text-left">
               <p className="text-sm font-semibold">{robloxUser.displayName}</p>
-              <p className="text-xs text-muted-foreground">@{robloxUser.username}</p>
+              <p className="text-xs text-muted-foreground">
+                @{robloxUser.username}
+              </p>
             </div>
           </div>
         )}

@@ -50,9 +50,7 @@ export async function generateVerificationCode(
 /**
  * Fetch Roblox user profile (public data)
  */
-export async function fetchRobloxUser(
-  username: string,
-): Promise<RobloxUser> {
+export async function fetchRobloxUser(username: string): Promise<RobloxUser> {
   const response = await fetch(
     `/api/verify/roblox-user?username=${encodeURIComponent(username)}`,
   );

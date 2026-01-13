@@ -169,7 +169,6 @@ export function subscribeToTokenBalance(
   return unsubscribe;
 }
 
-
 /**
  * Process a token purchase/transfer (NO PLATFORM FEES - 100% to creator)
  */

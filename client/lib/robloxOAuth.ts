@@ -1,5 +1,6 @@
 // Roblox OAuth configuration
-const ROBLOX_OAUTH_CLIENT_ID = import.meta.env.VITE_ROBLOX_OAUTH_CLIENT_ID || "YOUR_CLIENT_ID";
+const ROBLOX_OAUTH_CLIENT_ID =
+  import.meta.env.VITE_ROBLOX_OAUTH_CLIENT_ID || "YOUR_CLIENT_ID";
 const ROBLOX_OAUTH_REDIRECT_URI = `${window.location.origin}/auth/roblox/callback`;
 const ROBLOX_OAUTH_ENDPOINT = "https://apis.roblox.com/oauth/v1";
 

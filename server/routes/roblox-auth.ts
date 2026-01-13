@@ -107,32 +107,32 @@ export const handleRobloxSignIn: RequestHandler = async (req, res) => {
       });
 
       // Add to Firestore
-      await adminDb.collection("users").doc(firebaseUser.uid).set({
-        uid: firebaseUser.uid,
-        email: firebaseUser.email,
-        username: robloxUsername,
-        displayName: robloxDisplayName,
-        robloxId: robloxId,
-        robloxUsername: robloxUsername,
-        role: "member",
-        profileImage: `https://www.roblox.com/thumbs/avatar.ashx?userid=${robloxId}&width=420&height=420&format=Png`,
-        isBanned: false,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      });
-
-      // Initialize wallet for new user
       await adminDb
-        .collection("tokenWallets")
+        .collection("users")
         .doc(firebaseUser.uid)
         .set({
-          userId: firebaseUser.uid,
-          balance: 100, // Starter tokens
-          totalEarned: 100,
-          totalSpent: 0,
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          username: robloxUsername,
+          displayName: robloxDisplayName,
+          robloxId: robloxId,
+          robloxUsername: robloxUsername,
+          role: "member",
+          profileImage: `https://www.roblox.com/thumbs/avatar.ashx?userid=${robloxId}&width=420&height=420&format=Png`,
+          isBanned: false,
           createdAt: new Date(),
           updatedAt: new Date(),
         });
+
+      // Initialize wallet for new user
+      await adminDb.collection("tokenWallets").doc(firebaseUser.uid).set({
+        userId: firebaseUser.uid,
+        balance: 100, // Starter tokens
+        totalEarned: 100,
+        totalSpent: 0,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
     } else {
       // Existing user - get Firebase UID
       firebaseUser = {
@@ -140,12 +140,9 @@ export const handleRobloxSignIn: RequestHandler = async (req, res) => {
       };
 
       // Update last login
-      await adminDb
-        .collection("users")
-        .doc(firebaseUser.uid)
-        .update({
-          updatedAt: new Date(),
-        });
+      await adminDb.collection("users").doc(firebaseUser.uid).update({
+        updatedAt: new Date(),
+      });
     }
 
     // Create custom Firebase token for client

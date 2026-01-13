@@ -1,9 +1,11 @@
 # Roblox OAuth Setup Guide
 
 ## Overview
+
 This application uses Roblox OAuth for authentication. Users can only sign in/register using their Roblox accounts.
 
 ## Prerequisites
+
 - Roblox Developer Account (create at https://create.roblox.com/)
 - Firebase Project with Authentication enabled
 - A production domain (for Roblox OAuth redirect URI)
@@ -61,6 +63,7 @@ FIREBASE_SERVICE_ACCOUNT_KEY='{"type":"service_account",...}'
 ## How It Works
 
 ### User Registration Flow
+
 1. User clicks "Sign Up with Roblox"
 2. Redirected to Roblox OAuth login
 3. User authorizes RbxAssets application
@@ -72,11 +75,13 @@ FIREBASE_SERVICE_ACCOUNT_KEY='{"type":"service_account",...}'
 9. User signed in to both Roblox and Firebase
 
 ### User Login Flow
+
 Same as registration, but existing users are automatically matched by Roblox ID.
 
 ## Database Schema
 
 ### Users Collection
+
 ```javascript
 {
   uid: "firebase-uid",
@@ -94,6 +99,7 @@ Same as registration, but existing users are automatically matched by Roblox ID.
 ```
 
 ### Token Wallets Collection
+
 ```javascript
 {
   userId: "firebase-uid",
@@ -108,6 +114,7 @@ Same as registration, but existing users are automatically matched by Roblox ID.
 ## Testing
 
 ### Local Development
+
 For local development with `localhost:5173`:
 
 1. Update Roblox OAuth redirect URI to: `http://localhost:5173/auth/roblox/callback`
@@ -115,27 +122,32 @@ For local development with `localhost:5173`:
 3. Set `ROBLOX_OAUTH_CLIENT_SECRET` as server environment variable
 
 ### Production
+
 1. Update Roblox OAuth redirect URI to: `https://yourdomain.com/auth/roblox/callback`
 2. Deploy environment variables to production
 
 ## Troubleshooting
 
 ### "Invalid redirect URI"
+
 - Ensure redirect URI in Roblox settings exactly matches your application
 - For local: `http://localhost:5173/auth/roblox/callback`
 - For production: `https://yourdomain.com/auth/roblox/callback`
 
 ### "Failed to exchange code for token"
+
 - Check `ROBLOX_OAUTH_CLIENT_SECRET` is correct
 - Verify Client ID and Secret match Roblox credentials
 - Check server logs for detailed error
 
 ### "Failed to sign in with Roblox account"
+
 - Ensure Firebase Admin SDK is properly configured
 - Check `FIREBASE_SERVICE_ACCOUNT_KEY` contains valid JSON
 - Verify Firestore is accessible
 
 ### User not created in Firestore
+
 - Check Firestore Rules allow creating documents in `users` collection
 - Verify `tokenWallets` creation is enabled
 - Check browser console for errors

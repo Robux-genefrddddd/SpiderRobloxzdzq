@@ -88,7 +88,8 @@ const App = () => (
         <Toaster />
         <Sonner />
         <WarningNotificationModal />
-        <BrowserRouter>
+        <MaintenanceGuard>
+          <BrowserRouter>
           <Routes>
             {/* Ban Notice - no layout, fullscreen */}
             <Route path="/banned" element={<BanNotice />} />
@@ -340,7 +341,8 @@ const App = () => (
               }
             />
           </Routes>
-        </BrowserRouter>
+          </BrowserRouter>
+        </MaintenanceGuard>
       </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>

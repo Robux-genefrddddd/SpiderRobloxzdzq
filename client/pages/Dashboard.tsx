@@ -61,7 +61,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const { userProfile, isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
-  const { wallet, getCurrencyEmoji } = useTokenWallet(user?.uid);
+  const { wallet } = useTokenWallet(user?.uid);
   const { totalEarnings, completedSales } = useTokenEarnings(user?.uid);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
   const [editingAsset, setEditingAsset] = useState<Asset | null>(null);
@@ -216,7 +216,11 @@ export default function Dashboard() {
                 </p>
                 <div className="flex items-center gap-1.5">
                   <p className="text-lg font-semibold">{stats.totalEarnings}</p>
-                  <span className="text-xl">{getCurrencyEmoji()}</span>
+                  <img
+                    src="https://cdn.builder.io/api/v1/image/assets%2F124c1b7d36b645398376bd1c9880bf9d%2Fc182cefb8c5240d29b60057e1f270a99?format=webp&width=800"
+                    alt="Robux"
+                    className="w-6 h-6 object-contain"
+                  />
                 </div>
               </div>
               <div className="border border-border/60 rounded-lg p-3 bg-card/50">

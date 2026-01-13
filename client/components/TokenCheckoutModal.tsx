@@ -21,9 +21,7 @@ export function TokenCheckoutModal({
   onSuccess,
 }: TokenCheckoutModalProps) {
   const { user, userProfile } = useAuth();
-  const { wallet, getCurrencyEmoji, getCurrencyName } = useTokenWallet(
-    user?.uid,
-  );
+  const { wallet } = useTokenWallet(user?.uid);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -44,7 +42,7 @@ export function TokenCheckoutModal({
 
     if (wallet.balance < tokenPrice) {
       setError(
-        `Insufficient tokens. You need ${tokenPrice} ${getCurrencyName()}, but you only have ${Math.floor(wallet.balance)}.`,
+        `Insufficient tokens. You need ${tokenPrice} Robux, but you only have ${Math.floor(wallet.balance)}.`,
       );
       return;
     }
@@ -63,9 +61,7 @@ export function TokenCheckoutModal({
         userProfile?.email || user.email || "",
       );
 
-      toast.success(
-        `Purchase successful! You spent ${tokenPrice} ${getCurrencyName()}`,
-      );
+      toast.success(`Purchase successful! You spent ${tokenPrice} Robux`);
 
       onSuccess(transaction.id);
       onClose();
@@ -116,8 +112,8 @@ export function TokenCheckoutModal({
 
   const tokenPrice = Math.ceil((asset.price || 0) * 100);
   const hasEnoughTokens = wallet && wallet.balance >= tokenPrice;
-  const currencyEmoji = getCurrencyEmoji();
-  const currencyName = getCurrencyName();
+  const robuxLogoUrl =
+    "https://cdn.builder.io/api/v1/image/assets%2F124c1b7d36b645398376bd1c9880bf9d%2Fc182cefb8c5240d29b60057e1f270a99?format=webp&width=800";
 
   return (
     <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
@@ -173,11 +169,15 @@ export function TokenCheckoutModal({
                 <p className="text-xs text-muted-foreground mt-1">
                   {asset.category}
                 </p>
-                <div className="flex items-baseline gap-1 mt-2">
+                <div className="flex items-baseline gap-2 mt-2">
                   <span className="text-lg font-bold text-primary">
                     {tokenPrice}
                   </span>
-                  <span className="text-lg">{currencyEmoji}</span>
+                  <img
+                    src={robuxLogoUrl}
+                    alt="Robux"
+                    className="w-5 h-5 object-contain"
+                  />
                 </div>
               </div>
             </div>
@@ -205,19 +205,15 @@ export function TokenCheckoutModal({
             <p className="text-xs text-foreground/80">
               Your balance:{" "}
               <span className="font-bold">
-                {Math.floor(wallet?.balance || 0)} {currencyEmoji}
+                {Math.floor(wallet?.balance || 0)} Robux
               </span>
             </p>
             <p className="text-xs text-foreground/80 mt-1">
-              Cost:{" "}
-              <span className="font-bold">
-                {tokenPrice} {currencyEmoji}
-              </span>
+              Cost: <span className="font-bold">{tokenPrice} Robux</span>
             </p>
             {wallet && wallet.balance < tokenPrice && (
               <p className="text-xs text-red-400 mt-2">
-                You need {tokenPrice - Math.floor(wallet.balance)} more{" "}
-                {currencyName}
+                You need {tokenPrice - Math.floor(wallet.balance)} more Robux
               </p>
             )}
           </div>
@@ -228,8 +224,8 @@ export function TokenCheckoutModal({
               ✓ 100% goes to creator
             </p>
             <p className="text-xs text-foreground/70">
-              The creator receives all {tokenPrice} {currencyEmoji} from this
-              purchase with no fees.
+              The creator receives all {tokenPrice} Robux from this purchase
+              with no fees.
             </p>
           </div>
 
@@ -273,7 +269,7 @@ export function TokenCheckoutModal({
                 Processing...
               </div>
             ) : (
-              `Buy for ${tokenPrice} ${currencyEmoji}`
+              `Buy for ${tokenPrice} Robux`
             )}
           </Button>
 

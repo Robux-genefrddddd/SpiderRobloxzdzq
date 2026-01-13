@@ -29,5 +29,7 @@ if (!admin.apps.length) {
 
 db = admin.firestore();
 
+export const adminAuth = admin.auth();
+export const adminDb = admin.firestore();
 export { db };
 export default admin;

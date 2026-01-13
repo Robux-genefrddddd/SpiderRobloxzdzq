@@ -9,6 +9,11 @@ import {
   handleNSFWStats,
   handleNSFWAuditLogs,
 } from "./routes/nsfw-check";
+import {
+  generateVerificationCode,
+  getRobloxUserByUsername,
+  verifyBioCode,
+} from "./routes/roblox-verify";
 
 // Configure multer for in-memory file uploads
 const memoryStorage = multer.memoryStorage();
@@ -56,6 +61,16 @@ export function createServer() {
 
   // GET /api/nsfw-check/audit-logs - Get audit logs (admin)
   app.get("/api/nsfw-check/audit-logs", handleNSFWAuditLogs);
+
+  // Roblox Bio Verification Routes
+  // POST /api/verify/generate-code - Generate verification code
+  app.post("/api/verify/generate-code", generateVerificationCode);
+
+  // GET /api/verify/roblox-user - Fetch Roblox user profile
+  app.get("/api/verify/roblox-user", getRobloxUserByUsername);
+
+  // POST /api/verify/bio-code - Verify code in Roblox bio
+  app.post("/api/verify/bio-code", verifyBioCode);
 
   return app;
 }

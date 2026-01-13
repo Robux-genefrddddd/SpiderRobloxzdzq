@@ -10,6 +10,7 @@ import { NavBar } from "@/components/NavBar";
 import { Footer } from "@/components/Footer";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { WarningNotificationModal } from "@/components/WarningNotificationModal";
+import { MaintenanceGuard } from "@/components/MaintenanceGuard";
 import { Loader } from "@/components/ui/loader";
 import Index from "./pages/Index";
 import Marketplace from "./pages/Marketplace";
@@ -37,6 +38,7 @@ import GroupDetail from "./pages/GroupDetail";
 import Messages from "./pages/Messages";
 import BanNotice from "./pages/BanNotice";
 import CreatorProfile from "./pages/CreatorProfile";
+import RobloxCallback from "./pages/RobloxCallback";
 import { useEffect, ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -87,259 +89,265 @@ const App = () => (
         <Toaster />
         <Sonner />
         <WarningNotificationModal />
-        <BrowserRouter>
-          <Routes>
-            {/* Ban Notice - no layout, fullscreen */}
-            <Route path="/banned" element={<BanNotice />} />
+        <MaintenanceGuard>
+          <BrowserRouter>
+            <Routes>
+              {/* Ban Notice - no layout, fullscreen */}
+              <Route path="/banned" element={<BanNotice />} />
 
-            {/* Protected routes with ban guard */}
-            <Route
-              path="/"
-              element={
-                <BanGuard>
+              {/* Protected routes with ban guard */}
+              <Route
+                path="/"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Index />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/marketplace"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Marketplace />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/purchases"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <MyPurchases />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/asset/:id"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <AssetDetail />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/creator/:id"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <CreatorProfile />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/login"
+                element={
                   <Layout>
-                    <Index />
+                    <Login />
                   </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/marketplace"
-              element={
-                <BanGuard>
+                }
+              />
+              <Route
+                path="/register"
+                element={
                   <Layout>
-                    <Marketplace />
+                    <Register />
                   </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/purchases"
-              element={
-                <BanGuard>
+                }
+              />
+              <Route
+                path="/auth/roblox/callback"
+                element={<RobloxCallback />}
+              />
+              <Route
+                path="/dashboard"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Dashboard />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/about"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <About />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/upload"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Upload />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/collections"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Collections />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/blog"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Blog />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/contact"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Contact />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/privacy"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Privacy />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/terms"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Terms />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/cookies"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Cookies />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/legal"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Legal />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <AdminPanel />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/support"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Support />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/support/new"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <SupportNewTicket />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/support/ticket/:ticketId"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <SupportTicketDetail />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/groups"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Groups />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/groups/:id"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <GroupDetail />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              <Route
+                path="/messages"
+                element={
+                  <BanGuard>
+                    <Layout>
+                      <Messages />
+                    </Layout>
+                  </BanGuard>
+                }
+              />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route
+                path="*"
+                element={
                   <Layout>
-                    <MyPurchases />
+                    <NotFound />
                   </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/asset/:id"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <AssetDetail />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/creator/:id"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <CreatorProfile />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/login"
-              element={
-                <Layout>
-                  <Login />
-                </Layout>
-              }
-            />
-            <Route
-              path="/register"
-              element={
-                <Layout>
-                  <Register />
-                </Layout>
-              }
-            />
-            <Route
-              path="/dashboard"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Dashboard />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/about"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <About />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/upload"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Upload />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/collections"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Collections />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/blog"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Blog />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/contact"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Contact />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/privacy"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Privacy />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/terms"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Terms />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/cookies"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Cookies />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/legal"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Legal />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/admin"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <AdminPanel />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/support"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Support />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/support/new"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <SupportNewTicket />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/support/ticket/:ticketId"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <SupportTicketDetail />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/groups"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Groups />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/groups/:id"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <GroupDetail />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            <Route
-              path="/messages"
-              element={
-                <BanGuard>
-                  <Layout>
-                    <Messages />
-                  </Layout>
-                </BanGuard>
-              }
-            />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route
-              path="*"
-              element={
-                <Layout>
-                  <NotFound />
-                </Layout>
-              }
-            />
-          </Routes>
-        </BrowserRouter>
+                }
+              />
+            </Routes>
+          </BrowserRouter>
+        </MaintenanceGuard>
       </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>

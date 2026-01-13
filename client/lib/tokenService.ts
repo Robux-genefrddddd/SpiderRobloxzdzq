@@ -10,6 +10,7 @@ import {
   getDocs,
   Timestamp,
   increment,
+  onSnapshot,
 } from "firebase/firestore";
 
 export interface TokenTransaction {
@@ -31,7 +32,6 @@ export interface TokenWallet {
   balance: number;
   totalEarned: number;
   totalSpent: number;
-  currencyLogo: string; // emoji or icon id
   createdAt: Date;
   updatedAt: Date;
 }
@@ -55,19 +55,8 @@ const WALLETS_COLLECTION = "tokenWallets";
 const TRANSACTIONS_COLLECTION = "tokenTransactions";
 const TOKEN_ASSETS_COLLECTION = "tokenAssets";
 
-// Default currency logos
-export const CURRENCY_LOGOS = [
-  { id: "coin", emoji: "🪙", name: "Coin" },
-  { id: "star", emoji: "⭐", name: "Star" },
-  { id: "gem", emoji: "💎", name: "Gem" },
-  { id: "heart", emoji: "❤️", name: "Heart" },
-  { id: "fire", emoji: "🔥", name: "Fire" },
-  { id: "lightning", emoji: "⚡", name: "Lightning" },
-  { id: "moon", emoji: "🌙", name: "Moon" },
-  { id: "sun", emoji: "☀️", name: "Sun" },
-  { id: "crown", emoji: "👑", name: "Crown" },
-  { id: "rocket", emoji: "🚀", name: "Rocket" },
-];
+// Robux is the only currency logo
+export const ROBUX_LOGO = "robux";
 
 /**
  * Initialize wallet for new user
@@ -84,7 +73,6 @@ export async function initializeWallet(
       balance: initialBalance,
       totalEarned: initialBalance,
       totalSpent: 0,
-      currencyLogo: "coin", // default to coin
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -123,6 +111,31 @@ export async function getUserWallet(
 }
 
 /**
+ * Subscribe to real-time wallet updates
+ */
+export function subscribeToWallet(
+  userId: string,
+  callback: (wallet: TokenWallet | null) => void,
+): () => void {
+  const docRef = doc(db, WALLETS_COLLECTION, userId);
+
+  const unsubscribe = onSnapshot(docRef, (docSnap) => {
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      callback({
+        ...data,
+        createdAt: data.createdAt?.toDate?.() || new Date(),
+        updatedAt: data.updatedAt?.toDate?.() || new Date(),
+      } as TokenWallet);
+    } else {
+      callback(null);
+    }
+  });
+
+  return unsubscribe;
+}
+
+/**
  * Get user's token balance
  */
 export async function getTokenBalance(userId: string): Promise<number> {
@@ -136,22 +149,24 @@ export async function getTokenBalance(userId: string): Promise<number> {
 }
 
 /**
- * Update user's currency logo preference
+ * Subscribe to real-time token balance updates
  */
-export async function updateCurrencyLogo(
+export function subscribeToTokenBalance(
   userId: string,
-  logoId: string,
-): Promise<void> {
-  try {
-    const walletRef = doc(db, WALLETS_COLLECTION, userId);
-    await updateDoc(walletRef, {
-      currencyLogo: logoId,
-      updatedAt: Timestamp.now(),
-    });
-  } catch (error) {
-    console.error("Error updating currency logo:", error);
-    throw error;
-  }
+  callback: (balance: number) => void,
+): () => void {
+  const docRef = doc(db, WALLETS_COLLECTION, userId);
+
+  const unsubscribe = onSnapshot(docRef, (docSnap) => {
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      callback(data.balance || 0);
+    } else {
+      callback(0);
+    }
+  });
+
+  return unsubscribe;
 }
 
 /**
@@ -315,6 +330,48 @@ export async function getUserEarnings(userId: string): Promise<{
       earnings: [],
     };
   }
+}
+
+/**
+ * Subscribe to real-time earnings updates
+ */
+export function subscribeToEarnings(
+  userId: string,
+  callback: (earnings: {
+    totalEarnings: number;
+    completedSales: number;
+    earnings: TokenTransaction[];
+  }) => void,
+): () => void {
+  const q = query(
+    collection(db, TRANSACTIONS_COLLECTION),
+    where("toUserId", "==", userId),
+    where("status", "==", "completed"),
+  );
+
+  const unsubscribe = onSnapshot(q, (querySnapshot) => {
+    const earnings = querySnapshot.docs
+      .map((doc) => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt?.toDate?.() || new Date(),
+          updatedAt: data.updatedAt?.toDate?.() || new Date(),
+        } as TokenTransaction;
+      })
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
+    const totalEarnings = earnings.reduce((sum, t) => sum + t.amount, 0);
+
+    callback({
+      totalEarnings,
+      completedSales: earnings.length,
+      earnings,
+    });
+  });
+
+  return unsubscribe;
 }
 
 /**

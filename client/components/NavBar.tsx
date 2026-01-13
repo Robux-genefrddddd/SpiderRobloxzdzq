@@ -30,8 +30,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { RoleBadge } from "@/components/RoleBadge";
 import { useUnreadTicketCount } from "@/hooks/useNotifications";
-import { useTokenWallet } from "@/hooks/useTokens";
-import { TokenLogoSelector } from "@/components/TokenLogoSelector";
 import { TokenBalance } from "@/components/TokenBalance";
 
 const menuItemVariants = {
@@ -123,16 +121,7 @@ export function NavBar() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button className="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-lg hover:bg-white/5 transition-all cursor-pointer group">
-                    <img
-                      src={
-                        userProfile.profileImage ||
-                        "https://api.dicebear.com/7.x/avataaars/svg?seed=" +
-                          userProfile.username
-                      }
-                      alt={userProfile.username}
-                      className="w-5 h-5 rounded-full object-cover flex-shrink-0"
-                    />
-                    <span className="font-medium text-sm text-foreground group-hover:text-primary transition-colors hidden sm:inline">
+                    <span className="font-medium text-sm text-foreground group-hover:text-primary transition-colors">
                       {userProfile.username}
                     </span>
                     <RoleBadge role={userProfile.role} />

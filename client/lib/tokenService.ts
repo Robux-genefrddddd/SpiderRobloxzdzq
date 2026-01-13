@@ -334,6 +334,48 @@ export async function getUserEarnings(userId: string): Promise<{
 }
 
 /**
+ * Subscribe to real-time earnings updates
+ */
+export function subscribeToEarnings(
+  userId: string,
+  callback: (earnings: {
+    totalEarnings: number;
+    completedSales: number;
+    earnings: TokenTransaction[];
+  }) => void,
+): () => void {
+  const q = query(
+    collection(db, TRANSACTIONS_COLLECTION),
+    where("toUserId", "==", userId),
+    where("status", "==", "completed"),
+  );
+
+  const unsubscribe = onSnapshot(q, (querySnapshot) => {
+    const earnings = querySnapshot.docs
+      .map((doc) => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt?.toDate?.() || new Date(),
+          updatedAt: data.updatedAt?.toDate?.() || new Date(),
+        } as TokenTransaction;
+      })
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
+    const totalEarnings = earnings.reduce((sum, t) => sum + t.amount, 0);
+
+    callback({
+      totalEarnings,
+      completedSales: earnings.length,
+      earnings,
+    });
+  });
+
+  return unsubscribe;
+}
+
+/**
  * Add tokens to user's wallet (admin/reward)
  */
 export async function addTokens(

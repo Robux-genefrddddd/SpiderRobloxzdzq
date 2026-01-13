@@ -10,9 +10,10 @@ import {
   handleNSFWAuditLogs,
 } from "./routes/nsfw-check";
 import {
-  handleTokenExchange,
-  handleRobloxSignIn,
-} from "./routes/roblox-auth";
+  generateVerificationCode,
+  getRobloxUserByUsername,
+  verifyBioCode,
+} from "./routes/roblox-verify";
 
 // Configure multer for in-memory file uploads
 const memoryStorage = multer.memoryStorage();
@@ -61,12 +62,15 @@ export function createServer() {
   // GET /api/nsfw-check/audit-logs - Get audit logs (admin)
   app.get("/api/nsfw-check/audit-logs", handleNSFWAuditLogs);
 
-  // Roblox OAuth Routes
-  // POST /api/auth/roblox/token - Exchange authorization code for access token
-  app.post("/api/auth/roblox/token", handleTokenExchange);
+  // Roblox Bio Verification Routes
+  // POST /api/verify/generate-code - Generate verification code
+  app.post("/api/verify/generate-code", generateVerificationCode);
 
-  // POST /api/auth/roblox/signin - Sign in with Roblox account
-  app.post("/api/auth/roblox/signin", handleRobloxSignIn);
+  // GET /api/verify/roblox-user - Fetch Roblox user profile
+  app.get("/api/verify/roblox-user", getRobloxUserByUsername);
+
+  // POST /api/verify/bio-code - Verify code in Roblox bio
+  app.post("/api/verify/bio-code", verifyBioCode);
 
   return app;
 }

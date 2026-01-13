@@ -122,13 +122,9 @@ export function NavBar() {
                 <DropdownMenuTrigger asChild>
                   <button className="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-lg hover:bg-white/5 transition-all cursor-pointer group">
                     <img
-                      src={
-                        userProfile.profileImage ||
-                        "https://api.dicebear.com/7.x/avataaars/svg?seed=" +
-                          userProfile.username
-                      }
-                      alt={userProfile.username}
-                      className="w-5 h-5 rounded-full object-cover flex-shrink-0"
+                      src="https://cdn.builder.io/api/v1/image/assets%2F124c1b7d36b645398376bd1c9880bf9d%2Fc182cefb8c5240d29b60057e1f270a99?format=webp&width=800"
+                      alt="Robux"
+                      className="w-5 h-5 object-contain flex-shrink-0"
                     />
                     <span className="font-medium text-sm text-foreground group-hover:text-primary transition-colors hidden sm:inline">
                       {userProfile.username}

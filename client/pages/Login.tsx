@@ -1,32 +1,9 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { Mail, Lock, ArrowRight, AlertCircle } from "lucide-react";
-import { loginUser } from "@/lib/auth";
+import { redirectToRobloxLogin } from "@/lib/robloxOAuth";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { LogIn } from "lucide-react";
 
 export default function Login() {
-  const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setIsLoading(true);
-
-    try {
-      await loginUser(email, password);
-      navigate("/dashboard");
-    } catch (err: any) {
-      setError(
-        err.message || "Failed to sign in. Please check your credentials.",
-      );
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-background flex items-center justify-center py-8">
       <div className="w-full max-w-sm">
@@ -45,136 +22,60 @@ export default function Login() {
           </p>
         </div>
 
-        {/* Form Card */}
-        <div className="bg-secondary/15 border border-border/15 rounded-lg p-6 space-y-5">
-          {/* Error Message */}
-          {error && (
-            <div className="flex items-start gap-3 p-4 bg-destructive/15 border border-destructive/30 rounded-lg">
-              <AlertCircle
-                size={18}
-                className="text-destructive flex-shrink-0 mt-0.5"
-              />
-              <div className="flex-1">
-                <p className="text-sm text-destructive font-medium">{error}</p>
-                {error.includes("No account") && (
-                  <Link
-                    to="/register"
-                    className="text-xs text-accent hover:text-accent/80 font-medium transition-colors mt-2 inline-block"
-                  >
-                    Create an account →
-                  </Link>
-                )}
-              </div>
-            </div>
-          )}
+        {/* Login Card */}
+        <div className="bg-secondary/15 border border-border/15 rounded-lg p-8 space-y-6">
+          <div className="text-center">
+            <h2 className="text-xl font-bold mb-2">Sign In</h2>
+            <p className="text-sm text-muted-foreground">
+              Connect with your Roblox account to get started
+            </p>
+          </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Email */}
-            <div className="space-y-2">
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-foreground"
-              >
-                Email
-              </label>
-              <div className="relative">
-                <Mail
-                  className="absolute left-3 top-3 text-muted-foreground"
-                  size={16}
-                />
-                <input
-                  id="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-3 py-2 bg-background border border-border/30 rounded-lg text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-accent/50 transition-colors text-sm"
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Password */}
-            <div className="space-y-2">
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-foreground"
-              >
-                Password
-              </label>
-              <div className="relative">
-                <Lock
-                  className="absolute left-3 top-3 text-muted-foreground"
-                  size={16}
-                />
-                <input
-                  id="password"
-                  type="password"
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-3 py-2 bg-background border border-border/30 rounded-lg text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-accent/50 transition-colors text-sm"
-                  required
-                />
-              </div>
-            </div>
-
-            {/* Remember & Forgot */}
-            <div className="flex items-center justify-between text-xs">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  className="w-4 h-4 bg-background border border-border/30 rounded cursor-pointer"
-                />
-                <span className="text-muted-foreground">Remember me</span>
-              </label>
-              <a
-                href="#"
-                className="text-accent/80 hover:text-accent transition-colors"
-              >
-                Forgot password?
-              </a>
-            </div>
-
-            {/* Sign In Button */}
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full py-2.5 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-all flex items-center justify-center gap-2 text-sm"
-            >
-              {isLoading ? "Signing in..." : "Sign In"}
-              {!isLoading && <ArrowRight size={14} />}
-            </button>
-          </form>
+          {/* Roblox Login Button */}
+          <Button
+            onClick={redirectToRobloxLogin}
+            className="w-full h-12 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold flex items-center justify-center gap-3 rounded-lg transition-all"
+          >
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Roblox_Logo.svg/2048px-Roblox_Logo.svg.png"
+              alt="Roblox"
+              className="h-5 object-contain brightness-0 invert"
+            />
+            Sign In with Roblox
+          </Button>
 
           {/* Divider */}
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-border/20" />
+              <div className="w-full border-t border-white/10" />
             </div>
-            <div className="relative flex justify-center text-xs">
+            <div className="relative flex justify-center text-sm">
               <span className="px-2 bg-secondary/15 text-muted-foreground">
-                Or continue with
+                New to RbxAssets?
               </span>
             </div>
           </div>
 
-          {/* Social Sign In */}
-          <button className="w-full py-2.5 bg-background border border-border/30 rounded-lg hover:bg-secondary/30 transition-all text-sm font-medium text-foreground">
-            Google
-          </button>
-        </div>
+          {/* Sign Up Link */}
+          <div className="text-center">
+            <p className="text-sm text-muted-foreground mb-3">
+              Create your account and start sharing assets
+            </p>
+            <Link to="/register">
+              <Button variant="outline" className="w-full">
+                Create Account
+              </Button>
+            </Link>
+          </div>
 
-        {/* Sign Up Link */}
-        <p className="text-center text-sm text-muted-foreground mt-6">
-          Don't have an account?{" "}
-          <Link
-            to="/register"
-            className="text-accent hover:text-accent/80 font-medium transition-colors"
-          >
-            Create one
-          </Link>
-        </p>
+          {/* Info Box */}
+          <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+            <p className="text-xs text-blue-400/90 leading-relaxed">
+              🔐 We only accept Roblox accounts for security. Sign in with your
+              Roblox credentials to access the platform.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );

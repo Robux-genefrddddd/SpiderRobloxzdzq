@@ -4,6 +4,8 @@ import {
   getUserWallet,
   getUserEarnings,
   type TokenWallet,
+  subscribeToTokenBalance,
+  subscribeToWallet,
 } from "@/lib/tokenService";
 
 export function useTokenBalance(userId: string | undefined) {
@@ -17,21 +19,28 @@ export function useTokenBalance(userId: string | undefined) {
       return;
     }
 
-    const fetchBalance = async () => {
+    // Subscribe to real-time balance updates
+    const unsubscribe = subscribeToTokenBalance(userId, (newBalance) => {
+      setBalance(newBalance);
+      setError(null);
+      setLoading(false);
+    });
+
+    // Initial fetch fallback
+    (async () => {
       try {
-        setLoading(true);
         const bal = await getTokenBalance(userId);
         setBalance(bal);
-        setError(null);
+        setLoading(false);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load balance");
-        setBalance(0);
-      } finally {
+        setError(
+          err instanceof Error ? err.message : "Failed to load balance",
+        );
         setLoading(false);
       }
-    };
+    })();
 
-    fetchBalance();
+    return unsubscribe;
   }, [userId]);
 
   return { balance, loading, error };
@@ -48,21 +57,28 @@ export function useTokenWallet(userId: string | undefined) {
       return;
     }
 
-    const fetchWallet = async () => {
+    // Subscribe to real-time wallet updates
+    const unsubscribe = subscribeToWallet(userId, (newWallet) => {
+      setWallet(newWallet);
+      setError(null);
+      setLoading(false);
+    });
+
+    // Initial fetch fallback
+    (async () => {
       try {
-        setLoading(true);
         const w = await getUserWallet(userId);
         setWallet(w);
-        setError(null);
+        setLoading(false);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load wallet");
-        setWallet(null);
-      } finally {
+        setError(
+          err instanceof Error ? err.message : "Failed to load wallet",
+        );
         setLoading(false);
       }
-    };
+    })();
 
-    fetchWallet();
+    return unsubscribe;
   }, [userId]);
 
   return {

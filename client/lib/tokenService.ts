@@ -72,7 +72,6 @@ export async function initializeWallet(
       balance: initialBalance,
       totalEarned: initialBalance,
       totalSpent: 0,
-      currencyLogo: "coin", // default to coin
       createdAt: new Date(),
       updatedAt: new Date(),
     };
@@ -123,24 +122,6 @@ export async function getTokenBalance(userId: string): Promise<number> {
   }
 }
 
-/**
- * Update user's currency logo preference
- */
-export async function updateCurrencyLogo(
-  userId: string,
-  logoId: string,
-): Promise<void> {
-  try {
-    const walletRef = doc(db, WALLETS_COLLECTION, userId);
-    await updateDoc(walletRef, {
-      currencyLogo: logoId,
-      updatedAt: Timestamp.now(),
-    });
-  } catch (error) {
-    console.error("Error updating currency logo:", error);
-    throw error;
-  }
-}
 
 /**
  * Process a token purchase/transfer (NO PLATFORM FEES - 100% to creator)
